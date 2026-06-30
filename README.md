@@ -15,4 +15,4 @@ python3 -m unittest
 ## Estructura
 
 - `calculadora.py` — las funciones de la calculadora.
-- `test_calculadora.py` — las pruebas automaticas.
+- `test_calculadora.py` — las pruebas automáticas.
