@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto · Weihnachtsmarkt 🎄</title>
+<meta name="description" content="Sorteo de Amigo Secreto con espíritu de Navidad alemana. Frohe Weihnachten!">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tanne:#0f3b2e;      /* verde abeto */
+    --tanne-2:#164d3c;
+    --rot:#a4161a;        /* rojo navideño */
+    --rot-2:#7a0f12;
+    --gold:#d4a017;
+    --gold-2:#f3d27a;
+    --creme:#fbf3e4;      /* papel */
+    --zimt:#7b4a26;       /* canela / Lebkuchen */
+    --ink:#2b1d14;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Lato",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at top, rgba(212,160,23,.18), transparent 60%),
+      linear-gradient(180deg,#071f18 0%, var(--tanne) 45%, #0a2a20 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+
+  /* ---------- Encabezado ---------- */
+  header{text-align:center;color:var(--creme);padding:18px 0 8px}
+  .garland{font-size:28px;letter-spacing:6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  h1{
+    font-family:"UnifrakturMaguntia",serif;font-weight:400;
+    font-size:clamp(42px,9vw,72px);margin:6px 0 0;line-height:1;
+    color:var(--gold-2);text-shadow:0 3px 0 var(--rot-2),0 0 24px rgba(243,210,122,.35)
+  }
+  .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;margin:8px 0 0;opacity:.92}
+  .de{font-family:"UnifrakturMaguntia",serif;color:var(--gold-2)}
+
+  /* ---------- Tarjetas tipo papel ---------- */
+  .card{
+    background:var(--creme);
+    border-radius:18px;padding:22px 20px;margin:22px 0;box-shadow:var(--shadow);
+    position:relative;border:3px double var(--gold);
+  }
+  .card::before{ /* cinta roja tipo regalo */
+    content:"";position:absolute;left:50%;top:-12px;transform:translateX(-50%);
+    width:64px;height:22px;background:var(--rot);border-radius:4px;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)
+  }
+  .card h2{
+    font-family:"Cormorant Garamond",serif;font-size:28px;margin:4px 0 6px;color:var(--rot-2);
+    display:flex;gap:10px;align-items:center
+  }
+  .card h2 .num{
+    font-family:"UnifrakturMaguntia",serif;background:var(--tanne);color:var(--gold-2);
+    width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:22px;flex:none
+  }
+  .hint{font-size:14px;color:#5b4636;margin:0 0 14px}
+
+  label{font-weight:700;font-size:14px;color:var(--tanne)}
+  input,textarea{
+    width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;
+    border:1.5px solid #d8c6a5;background:#fffdf8;color:var(--ink)
+  }
+  input:focus,textarea:focus{outline:3px solid rgba(212,160,23,.45);border-color:var(--gold)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+
+  .row{display:grid;grid-template-columns:34px 1fr 1fr 38px;gap:8px;align-items:center;margin-bottom:8px}
+  .row .ico{font-size:22px;text-align:center}
+  .del{background:none;border:none;font-size:20px;cursor:pointer;color:#9b7f6a;border-radius:8px;height:38px}
+  .del:hover{background:#f1e4cc;color:var(--rot)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:700 17px "Lato",sans-serif;border:none;cursor:pointer;border-radius:999px;
+    padding:13px 22px;transition:transform .12s ease, filter .12s ease;text-decoration:none
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-ghost{background:#efe2c8;color:var(--tanne)}
+  .btn-ghost:hover{filter:brightness(.96)}
+  .btn-main{
+    background:linear-gradient(180deg,#c21d22,var(--rot-2));color:#fff;width:100%;font-size:20px;padding:16px;
+    box-shadow:0 6px 0 #4d090b,0 10px 20px rgba(0,0,0,.3)
+  }
+  .btn-main:hover{filter:brightness(1.07)}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-wa.sent{background:#e6efe9;color:var(--tanne)}
+  .btn-small{padding:9px 14px;font-size:15px}
+
+  .error{background:#fde8e8;color:var(--rot-2);border:1px solid #f3b4b4;border-radius:10px;padding:10px 12px;margin:10px 0 0;display:none}
+
+  /* ---------- Lista de envío ---------- */
+  .send-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 0;border-bottom:1px dashed #d8c6a5
+  }
+  .send-item:last-child{border-bottom:none}
+  .send-name{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700}
+  .send-phone{font-size:13px;color:#7a6452}
+  .secret-note{
+    background:var(--tanne);color:var(--creme);border-radius:12px;padding:12px 14px;margin:4px 0 14px;font-size:15px
+  }
+  .preview{
+    white-space:pre-wrap;background:#e7f7dc;border-radius:12px 12px 12px 2px;padding:12px 14px;
+    font-size:14px;border:1px solid #cfe8bd;max-height:none;font-family:"Lato",sans-serif
+  }
+  .progress{font-size:14px;color:#5b4636;margin-top:10px;text-align:center}
+
+  /* ---------- Página de revelación ---------- */
+  .reveal{text-align:center}
+  .gift{
+    width:180px;height:180px;margin:10px auto 0;position:relative;cursor:pointer;
+    animation:wobble 2.4s ease-in-out infinite
+  }
+  .gift .box{position:absolute;bottom:0;left:15px;width:150px;height:110px;background:var(--rot);border-radius:6px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
+  .gift .lid{position:absolute;top:44px;left:5px;width:170px;height:34px;background:#c21d22;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+  .gift .rib-v{position:absolute;bottom:0;left:78px;width:24px;height:110px;background:var(--gold)}
+  .gift .rib-l{position:absolute;top:44px;left:78px;width:24px;height:34px;background:var(--gold-2)}
+  .gift .bow{position:absolute;top:8px;left:56px;font-size:54px;line-height:1;transition:transform .7s}
+  .gift.open{animation:none}
+  .gift.open .lid{transform:translate(-90px,-40px) rotate(-40deg);opacity:0;transition:transform .7s, opacity .7s .3s}
+  .gift.open .bow{transform:translate(-90px,-60px) rotate(-40deg);opacity:0;transition:transform .7s, opacity .7s .3s}
+  @keyframes wobble{0%,100%{transform:rotate(0)}10%{transform:rotate(-5deg)}20%{transform:rotate(5deg)}30%{transform:rotate(-3deg)}40%{transform:rotate(0)}}
+
+  .who{
+    font-family:"UnifrakturMaguntia",serif;font-size:clamp(46px,12vw,80px);color:var(--rot);
+    margin:6px 0 0;line-height:1.05;opacity:0;transform:scale(.6);transition:all .8s cubic-bezier(.3,1.6,.5,1)
+  }
+  .who.show{opacity:1;transform:scale(1)}
+  .hidden{display:none !important}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .fact{background:#fff7e8;border:1px solid #ecd9b4;border-radius:12px;padding:10px 6px}
+  .fact b{display:block;font-size:20px;color:var(--tanne);font-family:"Cormorant Garamond",serif}
+  .fact span{font-size:12px;color:#7a6452;text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- Adviento / tradiciones ---------- */
+  .traditions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .trad{background:#fff7e8;border:1px solid #ecd9b4;border-radius:14px;padding:14px}
+  .trad .e{font-size:30px}
+  .trad h3{margin:4px 0;font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--rot-2)}
+  .trad h3 small{display:block;font-family:"Lato";font-size:12px;color:var(--zimt);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .trad p{margin:0;font-size:14px;line-height:1.45}
+
+  .wreath{display:flex;justify-content:center;gap:18px;margin:6px 0 4px}
+  .candle{width:22px;height:60px;background:linear-gradient(180deg,#d33,#8a1014);border-radius:4px;position:relative}
+  .candle.lit::before{
+    content:"";position:absolute;top:-22px;left:4px;width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%,#fff6b0,#ffb300 55%,rgba(255,120,0,.0) 75%);
+    animation:flicker 1.3s infinite alternate
+  }
+  @keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.12) rotate(3deg)}}
+  .countdown{text-align:center;font-family:"Cormorant Garamond",serif;font-size:20px}
+  .countdown b{font-size:34px;color:var(--rot)}
+
+  .dict{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:15px}
+  .dict div{border-bottom:1px dotted #d8c6a5;padding:4px 0}
+  .dict i{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--tanne);font-weight:700;font-style:normal}
+
+  footer{text-align:center;color:var(--gold-2);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin-top:24px;opacity:.9}
+
+  @media (max-width:560px){
+    .grid2,.traditions,.dict{grid-template-columns:1fr}
+    .row{grid-template-columns:28px 1fr 38px}
+    .row .phone{grid-column:2 / 3}
+    .row .del{grid-row:1 / span 2;grid-column:3}
+    .row .ico{grid-row:1 / span 2}
+    .facts{grid-template-columns:1fr 1fr 1fr}
+    .send-item{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gift{animation:none}.candle.lit::before{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="garland" aria-hidden="true">🌲 ⭐ 🕯️ 🎁 🕯️ ⭐ 🌲</div>
+    <h1>Amigo Secreto</h1>
+    <p class="sub">Frohe Weihnachten · un sorteo con alma de <span class="de">Weihnachtsmarkt</span></p>
+  </header>
+
+  <!-- =================== VISTA ORGANIZADOR =================== -->
+  <main id="organizer">
+
+    <section class="card" id="step-setup">
+      <h2><span class="num">1</span> Los detalles del intercambio</h2>
+      <p class="hint">Esto aparecerá en el mensaje de WhatsApp y en la página secreta de cada persona.</p>
+      <div class="grid2">
+        <div class="field">
+          <label for="eventDate">Fecha del intercambio</label>
+          <input id="eventDate" type="date" value="2026-12-24">
+        </div>
+        <div class="field">
+          <label for="budget">Presupuesto del regalo</label>
+          <input id="budget" type="text" value="$15.000 o más">
+        </div>
+      </div>
+      <div class="field">
+        <label for="note">Nota extra (opcional)</label>
+        <input id="note" type="text" placeholder="Ej: Nos juntamos en casa de la Oma a las 21:00 🍷">
+      </div>
+    </section>
+
+    <section class="card" id="step-people">
+      <h2><span class="num">2</span> Los participantes</h2>
+      <p class="hint">Nombre y celular con WhatsApp (ej: <b>9 1234 5678</b> o <b>+56 9 1234 5678</b>). Si dejas el celular vacío, WhatsApp te dejará elegir el contacto.</p>
+      <div id="people"></div>
+      <button class="btn btn-ghost btn-small" id="addPerson" type="button">➕ Agregar persona</button>
+      <div class="error" id="error" role="alert"></div>
+    </section>
+
+    <section class="card" id="step-draw">
+      <h2><span class="num">3</span> ¡El sorteo!</h2>
+      <p class="hint">🤫 Tú también juegas: la página <b>nunca te mostrará</b> quién le regala a quién. Cada persona recibe un enlace secreto que solo muestra <i>su</i> resultado.</p>
+      <button class="btn btn-main" id="drawBtn" type="button">🎲 Sortear · <span class="de">Los geht's!</span></button>
+    </section>
+
+    <section class="card hidden" id="step-send">
+      <h2><span class="num">4</span> Envía por WhatsApp</h2>
+      <div class="secret-note">🔒 El sorteo está hecho y guardado en este teléfono. Toca <b>Enviar</b> en cada persona: se abre WhatsApp con el mensaje listo y solo tienes que mandarlo.<br><b>No abras los enlaces de los demás</b> (ni el texto del link te dirá nada, va cifrado 😉).</div>
+      <div id="sendList"></div>
+      <p class="progress" id="progress"></p>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:700;color:var(--tanne)">👀 Ver cómo se ve el mensaje</summary>
+        <p class="preview" id="preview"></p>
+      </details>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-small" id="redraw" type="button">🔄 Hacer un sorteo nuevo</button>
+      </div>
+    </section>
+
+    <!-- Info navideña alemana -->
+    <section class="card">
+      <h2>🕯️ Adventskranz · Cuenta regresiva</h2>
+      <div class="wreath" id="wreath" aria-hidden="true">
+        <div class="candle"></div><div class="candle"></div><div class="candle"></div><div class="candle"></div>
+      </div>
+      <p class="countdown" id="countdown"></p>
+      <p class="hint" style="text-align:center;margin:0">Las velas se encienden según los domingos de Adviento que ya pasaron.</p>
+    </section>
+
+    <section class="card">
+      <h2>🇩🇪 Navidad a la alemana</h2>
+      <div class="traditions">
+        <div class="trad"><div class="e">🎄</div><h3><small>Tannenbaum</small>El árbol de Navidad</h3><p>La costumbre de decorar un abeto en casa nació en tierras alemanas hace siglos. La leyenda dice que Martín Lutero le puso velas para imitar las estrellas.</p></div>
+        <div class="trad"><div class="e">🕯️</div><h3><small>Adventskranz</small>La corona de Adviento</h3><p>La inventó Johann Hinrich Wichern en Hamburgo en 1839, para que los niños contaran los días. Hoy lleva 4 velas: una por cada domingo antes de Navidad.</p></div>
+        <div class="trad"><div class="e">🎪</div><h3><small>Weihnachtsmarkt</small>Mercados navideños</h3><p>Casetas de madera, luces y olor a canela. El Striezelmarkt de Dresde aparece documentado desde 1434 y el Christkindlesmarkt de Núremberg es famosísimo.</p></div>
+        <div class="trad"><div class="e">🍷</div><h3><small>Glühwein</small>Vino caliente</h3><p>Vino tinto con canela, clavo de olor, naranja y azúcar. Se toma en tazas en el mercado… en pleno invierno a –2 °C. ¡En Chile mejor con hielo! 😄</p></div>
+        <div class="trad"><div class="e">🍪</div><h3><small>Lebkuchen &amp; Stollen</small>Dulces de temporada</h3><p>Lebkuchen: galletas de especias típicas de Núremberg. Stollen: pan dulce con frutas confitadas y mazapán, orgullo de Dresde.</p></div>
+        <div class="trad"><div class="e">🥜</div><h3><small>Nussknacker</small>El cascanueces</h3><p>Los soldaditos de madera tallados en los Montes Metálicos (Erzgebirge) son un clásico de la decoración navideña alemana.</p></div>
+        <div class="trad"><div class="e">👢</div><h3><small>Nikolaustag · 6 dic</small>San Nicolás</h3><p>La noche del 5 al 6 de diciembre los niños dejan sus botas limpias en la puerta y amanecen con chocolates, nueces y mandarinas.</p></div>
+        <div class="trad"><div class="e">👼</div><h3><small>Heiligabend · 24 dic</small>Nochebuena</h3><p>En Alemania los regalos se abren el 24 en la tarde, en la <i>Bescherung</i>. Los trae el <i>Christkind</i> o el <i>Weihnachtsmann</i>. ¡Igual que nuestro intercambio!</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🗣️ Mini diccionario navideño</h2>
+      <div class="dict">
+        <div><i>Frohe Weihnachten!</i> — ¡Feliz Navidad!</div>
+        <div><i>Fröhliche Bescherung!</i> — ¡Feliz entrega de regalos!</div>
+        <div><i>das Geschenk</i> — el regalo</div>
+        <div><i>der Wichtel</i> — el duende (y el amigo secreto)</div>
+        <div><i>Prost!</i> — ¡Salud!</div>
+        <div><i>Guten Rutsch!</i> — ¡Feliz Año Nuevo!</div>
+      </div>
+      <p class="hint" style="margin-top:12px">🎅 En Alemania el amigo secreto se llama <b>Wichteln</b>, de <i>Wichtel</i>: los duendecillos que hacen regalos sin ser vistos.</p>
+    </section>
+  </main>
+
+  <!-- =================== VISTA SECRETA (participante) =================== -->
+  <main id="revealView" class="hidden">
+    <section class="card reveal">
+      <h2 style="justify-content:center"><span>🎁 Hallo, <span id="rvName"></span>!</span></h2>
+      <p class="hint" id="rvIntro">Los duendes (<i>Wichtel</i>) del Weihnachtsmarkt ya hicieron el sorteo.<br><b>Toca el regalo</b> para descubrir a quién le regalas.</p>
+      <div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir el regalo">
+        <div class="box"></div><div class="rib-v"></div><div class="lid"></div><div class="rib-l"></div><div class="bow">🎀</div>
+      </div>
+      <div id="rvResult" class="hidden">
+        <p class="sub" style="color:var(--tanne);margin-top:4px">Tu amigo secreto es…</p>
+        <p class="who" id="rvWho"></p>
+        <p class="hint" style="margin-top:10px">🤫 <b>Psst!</b> Es un secreto. No le cuentes a nadie.</p>
+        <div class="facts">
+          <div class="fact"><b id="rvDate"></b><span>Intercambio</span></div>
+          <div class="fact"><b id="rvBudget"></b><span>Regalo</span></div>
+          <div class="fact"><b id="rvDays"></b><span>Faltan</span></div>
+        </div>
+        <p class="hint" id="rvNote" style="margin-top:12px"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>💡 Ideas de regalo con toque alemán</h2>
+      <div class="traditions">
+        <div class="trad"><div class="e">🍪</div><h3>Lebkuchen o Stollen</h3><p>Hechos en casa o de una pastelería alemana. Dulce, rico y muy navideño.</p></div>
+        <div class="trad"><div class="e">☕</div><h3>Kit de Glühwein</h3><p>Un vino tinto, canela en rama, clavos y una naranja en una caja bonita.</p></div>
+        <div class="trad"><div class="e">🕯️</div><h3>Velas y adornos</h3><p>Una estrella de paja, un cascanueces o una vela aromática de canela.</p></div>
+        <div class="trad"><div class="e">📝</div><h3>Algo personal</h3><p>Lo que más se agradece: algo que muestre que pensaste en esa persona.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🗣️ Para lucirse el 24</h2>
+      <div class="dict">
+        <div><i>Frohe Weihnachten!</i> — ¡Feliz Navidad!</div>
+        <div><i>Fröhliche Bescherung!</i> — ¡Feliz entrega de regalos!</div>
+        <div><i>Das ist für dich</i> — Esto es para ti</div>
+        <div><i>Prost!</i> — ¡Salud!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>✨ Stille Nacht, heilige Nacht ✨<br><span style="font-size:15px">Hecho con cariño · sin anuncios · sin registro · nada se guarda en internet</span></footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------- Utilidades ---------- */
+  const $ = (s) => document.querySelector(s);
+  const STORE = "amigoSecretoWeihnachten.v1";
+  const KEY = "Wichtel-Weihnachtsmarkt-1434";   // ofuscación (no es criptografía fuerte)
+
+  const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function prettyDate(iso){
+    if(!iso) return "";
+    const [y,m,d] = iso.split("-").map(Number);
+    return `${d} de ${MONTHS[m-1]}`;
+  }
+  function daysUntil(iso){
+    const [y,m,d] = iso.split("-").map(Number);
+    const target = new Date(y, m-1, d);
+    const now = new Date(); now.setHours(0,0,0,0);
+    return Math.round((target - now) / 86400000);
+  }
+
+  // Codifica el resultado de cada persona dentro del enlace (después del #, nunca llega a ningún servidor)
+  function encode(obj){
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    const k = new TextEncoder().encode(KEY);
+    const x = bytes.map((b,i) => b ^ k[i % k.length]);
+    let bin = ""; x.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decode(str){
+    const b64 = str.replace(/-/g,"+").replace(/_/g,"/");
+    const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+    const k = new TextEncoder().encode(KEY);
+    const bytes = Uint8Array.from(bin, (c,i) => c.charCodeAt(0) ^ k[i % k.length]);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  // Número aleatorio seguro
+  function randInt(n){
+    const a = new Uint32Array(1);
+    const limit = Math.floor(0xFFFFFFFF / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= limit);
+    return a[0] % n;
+  }
+  // Algoritmo de Sattolo: un solo gran círculo → nadie se regala a sí mismo
+  function draw(n){
+    const p = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) {
+      const j = randInt(i);
+      [p[i], p[j]] = [p[j], p[i]];
+    }
+    return p; // p[i] = índice de a quién le regala i
+  }
+
+  // Normaliza celular chileno → 569XXXXXXXX
+  function normPhone(raw){
+    let d = (raw || "").replace(/\D/g, "");
+    if (!d) return "";
+    if (d.startsWith("00")) d = d.slice(2);
+    if (d.length === 9 && d.startsWith("9")) d = "56" + d;      // 9 1234 5678
+    else if (d.length === 8) d = "569" + d;                      // 1234 5678
+    return d;
+  }
+
+  function baseUrl(){ return location.href.split("#")[0].split("?")[0]; }
+
+  function waMessage(name, link, info){
+    const lines = [
+      `🎄✨ *Frohe Weihnachten, ${name}!* ✨🎄`,
+      ``,
+      `Los duendes del _Weihnachtsmarkt_ 🧝 ya hicieron el sorteo del *Amigo Secreto* 🎁`,
+      ``,
+      `🔔 Abre tu enlace secreto para descubrir a quién te toca regalarle:`,
+      link,
+      ``,
+      `📅 Intercambio: *${prettyDate(info.date)}* (Heiligabend 🕯️)`,
+      `💰 Regalo: *${info.budget}*`,
+    ];
+    if (info.note) lines.push(`📍 ${info.note}`);
+    lines.push(
+      ``,
+      `🤫 _Psst… es secreto, no se lo cuentes a nadie._`,
+      ``,
+      `🍪 Lebkuchen, 🍷 Glühwein y mucho cariño.`,
+      `*Fröhliche Bescherung!* 🦌🌲⭐`
+    );
+    return lines.join("\n");
+  }
+
+  /* ---------- Nieve ---------- */
+  (function snow(){
+    const c = $("#snow"), ctx = c.getContext("2d");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let W, H, flakes;
+    function resize(){
+      W = c.width = innerWidth; H = c.height = innerHeight;
+      flakes = Array.from({length: Math.min(140, Math.floor(W/8))}, () => ({
+        x: Math.random()*W, y: Math.random()*H, r: Math.random()*2.6+0.8,
+        s: Math.random()*0.7+0.3, w: Math.random()*Math.PI*2
+      }));
+    }
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      for (const f of flakes){
+        f.y += f.s; f.w += 0.01; f.x += Math.sin(f.w)*0.4;
+        if (f.y > H) { f.y = -5; f.x = Math.random()*W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    addEventListener("resize", resize); resize(); tick();
+  })();
+
+  /* ---------- Corona de Adviento + cuenta regresiva ---------- */
+  function advent(dateIso){
+    const now = new Date();
+    const y = now.getFullYear();
+    // 4º domingo de Adviento = último domingo antes del 25 dic
+    const xmas = new Date(y, 11, 25);
+    const fourth = new Date(xmas); fourth.setDate(25 - (xmas.getDay() || 7));
+    let lit = 0;
+    for (let i = 0; i < 4; i++){
+      const s = new Date(fourth); s.setDate(fourth.getDate() - 7*(3-i));
+      if (now >= s) lit++;
+    }
+    document.querySelectorAll("#wreath .candle").forEach((c,i) => c.classList.toggle("lit", i < lit));
+    const d = daysUntil(dateIso || `${y}-12-24`);
+    $("#countdown").innerHTML = d > 0
+      ? `Faltan <b>${d}</b> ${d === 1 ? "día" : "días"} para el intercambio 🎁`
+      : d === 0 ? `<b>¡Es hoy!</b> Fröhliche Bescherung! 🎁` : `¡Ya pasó el intercambio! Guten Rutsch! 🎆`;
+  }
+
+  /* ================= VISTA SECRETA ================= */
+  const hash = location.hash.slice(1);
+  if (hash.startsWith("r=")) {
+    $("#organizer").classList.add("hidden");
+    $("#revealView").classList.remove("hidden");
+    let data;
+    try { data = decode(hash.slice(2)); } catch(e) { data = null; }
+    if (!data || !data.n || !data.r) {
+      $("#rvName").textContent = "";
+      $("#rvIntro").textContent = "😕 Este enlace parece estar incompleto. Pídele al organizador que te lo reenvíe.";
+      $("#gift").classList.add("hidden");
+      return;
+    }
+    document.title = `🎁 ${data.n}, tu Amigo Secreto`;
+    $("#rvName").textContent = data.n;
+    $("#rvWho").textContent = data.r;
+    $("#rvDate").textContent = prettyDate(data.d);
+    $("#rvBudget").textContent = data.b;
+    const dd = daysUntil(data.d);
+    $("#rvDays").textContent = dd > 0 ? `${dd} ${dd===1?"día":"días"}` : dd === 0 ? "¡Hoy!" : "—";
+    if (data.m) $("#rvNote").textContent = "📍 " + data.m;
+    const open = () => {
+      const g = $("#gift");
+      if (g.classList.contains("open")) return;
+      g.classList.add("open");
+      $("#rvIntro").classList.add("hidden");
+      $("#rvResult").classList.remove("hidden");
+      setTimeout(() => $("#rvWho").classList.add("show"), 350);
+      confetti();
+    };
+    $("#gift").addEventListener("click", open);
+    $("#gift").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    return;
+  }
+
+  function confetti(){
+    const icons = ["⭐","❄️","🎄","✨","🍪","🔔","🎁"];
+    for (let i = 0; i < 36; i++){
+      const s = document.createElement("span");
+      s.textContent = icons[i % icons.length];
+      Object.assign(s.style, {position:"fixed", left:"50%", top:"40%", fontSize: (16+Math.random()*16)+"px",
+        zIndex: 5, pointerEvents:"none", transition:"transform 1.6s cubic-bezier(.1,.7,.3,1), opacity 1.6s"});
+      document.body.appendChild(s);
+      const a = Math.random()*Math.PI*2, r = 120 + Math.random()*260;
+      requestAnimationFrame(() => {
+        s.style.transform = `translate(${Math.cos(a)*r}px, ${Math.sin(a)*r + 160}px) rotate(${Math.random()*360}deg)`;
+        s.style.opacity = "0";
+      });
+      setTimeout(() => s.remove(), 1700);
+    }
+  }
+
+  /* ================= VISTA ORGANIZADOR ================= */
+  const ICONS = ["🎅","🦌","⛄","🧝","👼","🍪","🔔","🌟","🎄","🕯️","🍷","🥨","❄️","🎁","🥜"];
+  const peopleEl = $("#people");
+
+  function addRow(name = "", phone = ""){
+    const i = peopleEl.children.length;
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+      <span class="ico" aria-hidden="true">${ICONS[i % ICONS.length]}</span>
+      <input class="name" type="text" placeholder="Nombre" autocomplete="off">
+      <input class="phone" type="tel" placeholder="Celular WhatsApp" inputmode="tel" autocomplete="off">
+      <button class="del" type="button" title="Quitar" aria-label="Quitar persona">✕</button>`;
+    row.querySelector(".name").value = name;
+    row.querySelector(".phone").value = phone;
+    row.querySelector(".del").onclick = () => { row.remove(); saveDraft(); };
+    row.querySelectorAll("input").forEach(inp => inp.addEventListener("input", saveDraft));
+    peopleEl.appendChild(row);
+  }
+
+  function readPeople(){
+    return [...peopleEl.querySelectorAll(".row")]
+      .map(r => ({ name: r.querySelector(".name").value.trim(), phone: r.querySelector(".phone").value.trim() }))
+      .filter(p => p.name || p.phone);
+  }
+  function readInfo(){
+    return { date: $("#eventDate").value || "2026-12-24", budget: $("#budget").value.trim() || "$15.000 o más", note: $("#note").value.trim() };
+  }
+
+  function load(){ try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
+  function save(state){ localStorage.setItem(STORE, JSON.stringify(state)); }
+  function saveDraft(){
+    const st = load();
+    if (st.result) return;
+    st.people = readPeople(); st.info = readInfo();
+    save(st);
+  }
+
+  function showError(msg){ const e = $("#error"); e.textContent = msg; e.style.display = msg ? "block" : "none"; }
+
+  function lockForm(locked){
+    document.querySelectorAll("#step-setup input, #people input, #people .del, #addPerson, #drawBtn")
+      .forEach(el => el.disabled = locked);
+    $("#drawBtn").innerHTML = locked ? "✅ Sorteo realizado" : `🎲 Sortear · <span class="de">Los geht's!</span>`;
+  }
+
+  function renderSend(state){
+    const list = $("#sendList");
+    list.innerHTML = "";
+    const { result, info } = state;
+    result.forEach((p, i) => {
+      const item = document.createElement("div");
+      item.className = "send-item";
+      const phone = normPhone(p.phone);
+      const msg = waMessage(p.name, p.link, info);
+      const href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      item.innerHTML = `
+        <div><div class="send-name"></div><div class="send-phone"></div></div>
+        <a class="btn btn-wa btn-small" target="_blank" rel="noopener"></a>`;
+      item.querySelector(".send-name").textContent = `${ICONS[i % ICONS.length]} ${p.name}`;
+      item.querySelector(".send-phone").textContent = phone ? "+" + phone : "Elegirás el contacto en WhatsApp";
+      const a = item.querySelector("a");
+      a.href = href;
+      const paint = () => {
+        a.textContent = p.sent ? "✅ Enviado · reenviar" : "📲 Enviar";
+        a.classList.toggle("sent", !!p.sent);
+      };
+      paint();
+      a.addEventListener("click", () => { p.sent = true; save(state); paint(); progress(state); });
+      list.appendChild(item);
+    });
+    // vista previa con un nombre de ejemplo y enlace falso (no revela nada)
+    $("#preview").textContent = waMessage(result[0].name, baseUrl() + "#r=…", info);
+    progress(state);
+  }
+  function progress(state){
+    const n = state.result.filter(p => p.sent).length;
+    $("#progress").textContent = n === state.result.length
+      ? `🎉 ¡Listo! Enviaste los ${n} mensajes. Frohe Weihnachten!`
+      : `Enviados: ${n} de ${state.result.length}`;
+  }
+
+  function doDraw(){
+    showError("");
+    const people = readPeople();
+    const info = readInfo();
+    if (people.some(p => !p.name)) return showError("Hay una persona sin nombre. Escríbelo o quita esa fila.");
+    if (people.length < 3) return showError("Se necesitan al menos 3 personas para el amigo secreto.");
+    const names = people.map(p => p.name.toLowerCase());
+    if (new Set(names).size !== names.length) return showError("Hay nombres repetidos. Agrega un apellido o inicial para distinguirlos.");
+    const bad = people.find(p => p.phone && normPhone(p.phone).length < 10);
+    if (bad) return showError(`El celular de ${bad.name} parece incompleto.`);
+
+    const p = draw(people.length);
+    const base = baseUrl();
+    const result = people.map((person, i) => ({
+      name: person.name,
+      phone: person.phone,
+      sent: false,
+      link: `${base}#r=${encode({ n: person.name, r: people[p[i]].name, d: info.date, b: info.budget, m: info.note })}`
+    }));
+    // OJO: solo se guardan los enlaces cifrados, nunca la lista de parejas en claro
+    const state = { people, info, result, at: Date.now() };
+    save(state);
+    lockForm(true);
+    $("#step-send").classList.remove("hidden");
+    renderSend(state);
+    confetti();
+    $("#step-send").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("#addPerson").onclick = () => { addRow(); saveDraft(); };
+  $("#drawBtn").onclick = doDraw;
+  ["#eventDate", "#budget", "#note"].forEach(s => $(s).addEventListener("input", () => { saveDraft(); advent($("#eventDate").value); }));
+  $("#redraw").onclick = () => {
+    if (!confirm("¿Hacer un sorteo nuevo?\n\nLos enlaces que ya enviaste quedarán con el sorteo antiguo, así que tendrás que reenviar a TODOS.")) return;
+    const st = load(); delete st.result; save(st);
+    lockForm(false);
+    $("#step-send").classList.add("hidden");
+    $("#step-draw").scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Iniciar
+  const st = load();
+  if (st.info){ $("#eventDate").value = st.info.date; $("#budget").value = st.info.budget; $("#note").value = st.info.note || ""; }
+  const initial = st.people && st.people.length ? st.people : Array.from({ length: 7 }, () => ({ name: "", phone: "" }));
+  initial.forEach(p => addRow(p.name, p.phone));
+  if (st.result){ lockForm(true); $("#step-send").classList.remove("hidden"); renderSend(st); }
+  advent($("#eventDate").value);
+})();
+</script>
+</body>
+</html>
