@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amigo Secreto · Weihnachtsmarkt 🎄</title>
+<meta name="claude:search" content="Sorteo de amigo secreto (amigo invisible, Wichteln) con estilo de Navidad alemana. El organizador escribe los participantes, sortea sin ver los resultados y envía a cada uno por WhatsApp un enlace secreto. Diseño verde abeto, rojo y dorado con nieve, letras góticas y tradiciones del Weihnachtsmarkt.">
 <meta name="description" content="Sorteo de Amigo Secreto con espíritu de Navidad alemana. Frohe Weihnachten!">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -229,6 +230,7 @@
       <h2><span class="num">3</span> ¡El sorteo!</h2>
       <p class="hint">🤫 Tú también juegas: la página <b>nunca te mostrará</b> quién le regala a quién. Cada persona recibe un enlace secreto que solo muestra <i>su</i> resultado.</p>
       <button class="btn btn-main" id="drawBtn" type="button">🎲 Sortear · <span class="de">Los geht's!</span></button>
+      <p style="text-align:center;margin:14px 0 0"><a href="#ejemplo" style="color:var(--tanne);font-weight:700">👀 Ver un ejemplo de lo que verán los demás</a></p>
     </section>
 
     <section class="card hidden" id="step-send">
@@ -301,6 +303,7 @@
           <div class="fact"><b id="rvDays"></b><span>Faltan</span></div>
         </div>
         <p class="hint" id="rvNote" style="margin-top:12px"></p>
+        <p id="rvBack" class="hidden" style="margin:14px 0 0"><a href="#inicio" style="color:var(--tanne);font-weight:700">← Volver al organizador</a></p>
       </div>
     </section>
 
@@ -464,11 +467,13 @@
 
   /* ================= VISTA SECRETA ================= */
   const hash = location.hash.slice(1);
-  if (hash.startsWith("r=")) {
+  addEventListener("hashchange", () => location.reload());
+  if (hash.startsWith("r=") || hash === "ejemplo") {
     $("#organizer").classList.add("hidden");
     $("#revealView").classList.remove("hidden");
     let data;
-    try { data = decode(hash.slice(2)); } catch(e) { data = null; }
+    if (hash === "ejemplo") data = { n: "Ana (ejemplo)", r: "Pedro", d: "2026-12-24", b: "$15.000 o más", m: "Esto es solo un ejemplo para que veas cómo queda 😊" };
+    else { try { data = decode(hash.slice(2)); } catch(e) { data = null; } }
     if (!data || !data.n || !data.r) {
       $("#rvName").textContent = "";
       $("#rvIntro").textContent = "😕 Este enlace parece estar incompleto. Pídele al organizador que te lo reenvíe.";
@@ -483,6 +488,7 @@
     const dd = daysUntil(data.d);
     $("#rvDays").textContent = dd > 0 ? `${dd} ${dd===1?"día":"días"}` : dd === 0 ? "¡Hoy!" : "—";
     if (data.m) $("#rvNote").textContent = "📍 " + data.m;
+    if (hash === "ejemplo") $("#rvBack").classList.remove("hidden");
     const open = () => {
       const g = $("#gift");
       if (g.classList.contains("open")) return;
@@ -629,7 +635,14 @@
   $("#drawBtn").onclick = doDraw;
   ["#eventDate", "#budget", "#note"].forEach(s => $(s).addEventListener("input", () => { saveDraft(); advent($("#eventDate").value); }));
   $("#redraw").onclick = () => {
-    if (!confirm("¿Hacer un sorteo nuevo?\n\nLos enlaces que ya enviaste quedarán con el sorteo antiguo, así que tendrás que reenviar a TODOS.")) return;
+    const rb = $("#redraw");
+    if (!rb.dataset.armed){
+      rb.dataset.armed = "1";
+      rb.textContent = "⚠️ ¿Seguro? Tendrás que reenviar a TODOS. Toca de nuevo";
+      setTimeout(() => { delete rb.dataset.armed; rb.textContent = "🔄 Hacer un sorteo nuevo"; }, 5000);
+      return;
+    }
+    delete rb.dataset.armed; rb.textContent = "🔄 Hacer un sorteo nuevo";
     const st = load(); delete st.result; save(st);
     lockForm(false);
     $("#step-send").classList.add("hidden");
