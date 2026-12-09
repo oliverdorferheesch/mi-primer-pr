@@ -235,7 +235,7 @@
 
     <section class="card hidden" id="step-send">
       <h2><span class="num">4</span> Envía por WhatsApp</h2>
-      <div class="secret-note">🔒 El sorteo está hecho y guardado en este teléfono. Toca <b>Enviar</b> en cada persona: se abre WhatsApp con el mensaje listo y solo tienes que mandarlo.<br><b>No abras los enlaces de los demás</b> (ni el texto del link te dirá nada, va cifrado 😉).</div>
+      <div class="secret-note">🔒 El sorteo está hecho y guardado en este teléfono. Toca <b>Abrir en WhatsApp</b> en cada persona: se abre el chat con el mensaje listo y <b>tú tocas ➤ para enviarlo</b>. La página no envía nada sola.<br><b>No abras los enlaces de los demás</b> (ni el texto del link te dirá nada, va cifrado 😉).</div>
       <div id="sendList"></div>
       <p class="progress" id="progress"></p>
       <details style="margin-top:12px">
@@ -584,7 +584,7 @@
       const a = item.querySelector("a");
       a.href = href;
       const paint = () => {
-        a.textContent = p.sent ? "✅ Enviado · reenviar" : "📲 Enviar";
+        a.textContent = p.sent ? "✅ Abierto · abrir de nuevo" : "📲 Abrir en WhatsApp";
         a.classList.toggle("sent", !!p.sent);
       };
       paint();
@@ -598,8 +598,8 @@
   function progress(state){
     const n = state.result.filter(p => p.sent).length;
     $("#progress").textContent = n === state.result.length
-      ? `🎉 ¡Listo! Enviaste los ${n} mensajes. Frohe Weihnachten!`
-      : `Enviados: ${n} de ${state.result.length}`;
+      ? `🎉 Abriste los ${n} chats. Revisa en WhatsApp que tocaste ➤ en cada uno. Frohe Weihnachten!`
+      : `Abiertos en WhatsApp: ${n} de ${state.result.length} · recuerda tocar ➤ en cada chat`;
   }
 
   function doDraw(){
